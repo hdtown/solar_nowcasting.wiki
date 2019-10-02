@@ -20,3 +20,22 @@ Pre-requisites
 The code is written in python and requires at least version 3.5. It
 requires the following packages which were installed with the
 anaconda3 package manager *conda* .
+Code install
+~~~~~~~~~~~~
+::
+   As user nowcast
+   mkdir -p ~/code
+   cd ~/code
+   git clone https://github.com/hdtown/solar_nowcasting
+   # or if git already setup, to get latest updates
+   git pull
+
+Configuration
+~~~~~~~~~~~~~
+::
+   As user nowcast
+   cd ~/code/solar_nowcasting/downloader
+   # create {SITE_CODE}_image_downloader.conf
+
+
+  
