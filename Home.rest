@@ -20,8 +20,10 @@ Pre-requisites
 The code is written in python and requires at least version 3.5. It
 requires the following packages which were installed with the
 anaconda3 package manager *conda* .
+
 Code install
 ~~~~~~~~~~~~
+*Plan to put these into a package install script*
 ::
    As user nowcast
    mkdir -p ~/code
@@ -36,6 +38,11 @@ Configuration
    As user nowcast
    cd ~/code/solar_nowcasting/downloader
    # create {SITE_CODE}_image_downloader.conf
+
+Make sure destination directories (cachepath, latest, and imagepath)
+in conf file are group owned by 
+user:group nowcast.
+
 
 
   
