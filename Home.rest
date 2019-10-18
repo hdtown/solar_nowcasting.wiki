@@ -24,6 +24,7 @@ anaconda3 package manager *conda* .
 Code install
 ~~~~~~~~~~~~
 *Plan to put these into a package install script*
+
 ::
    As user nowcast
    mkdir -p ~/code
@@ -32,8 +33,12 @@ Code install
    # or if git already setup, to get latest updates
    git pull
 
+This will likely not work with a private git repository. For now copy
+install files from git clone in developer's home.
+
 Configuration
 ~~~~~~~~~~~~~
+
 ::
    As user nowcast
    cd ~/code/solar_nowcasting/downloader
