@@ -25,29 +25,43 @@ Code install
 ~~~~~~~~~~~~
 *Plan to put these into a package install script*
 
+*Separation of Privileges*
+
+
 ::
-   As user nowcast
-   mkdir -p ~/code
-   cd ~/code
+   groupadd nowcast
+   useradd nowcast
+
+Set up developer (with github id) with sudo privileges to run commands
+as user nowcast.
+
+::
+   umask 002
+   sudo -u nowcast mkdir -p ~nowcast/code
+   sudo chmod g+ws ~nowcast/code
+   cd ~nowcast/code
    git clone https://github.com/hdtown/solar_nowcasting
    # or if git already setup, to get latest updates
    git pull
-
-This will likely not work with a private git repository. For now copy
-install files from git clone in developer's home.
 
 Configuration
 ~~~~~~~~~~~~~
 
 ::
-   As user nowcast
-   cd ~/code/solar_nowcasting/downloader
-   # create {SITE_CODE}_image_downloader.conf
+   cd ~nowcast/run
+   cp ~nowcast/code/solar_nowcasting/downloader/image_downloader.conf.dist image_downloader_{SITE-CODE}.conf
 
-Make sure destination directories (cachepath, latest, and imagepath)
-in conf file are group owned by 
-user:group nowcast.
+Edit conf file to update directory paths.
+Make sure destination directories (cachepath, latest, imagepath, and logpath)
+in conf file are writable by user nowcast.
 
+Processing Pipeline
+-------------------
+
+Image Collection
+~~~~~~~~~~~~~~~~
+
+image_downloader.py
 
 
   
